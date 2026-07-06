@@ -1,0 +1,59 @@
+{
+  "scenarios": [
+    {
+      "user": "alice@contoso.com",
+      "userGroups": ["Standard-Users"],
+      "application": "Office365",
+      "platform": "Windows",
+      "location": "Trusted-Network",
+      "clientAppType": "browser",
+      "deviceCompliant": true,
+      "mfaSatisfied": true,
+      "signInRisk": "none"
+    },
+    {
+      "user": "bob@contoso.com",
+      "userGroups": ["Standard-Users"],
+      "application": "Office365",
+      "platform": "Android",
+      "location": "Unknown-Location",
+      "clientAppType": "browser",
+      "deviceCompliant": false,
+      "mfaSatisfied": false,
+      "signInRisk": "medium"
+    },
+    {
+      "user": "carol.admin@contoso.com",
+      "userGroups": ["Global-Admins"],
+      "application": "AzurePortal",
+      "platform": "Windows",
+      "location": "Trusted-Network",
+      "clientAppType": "browser",
+      "deviceCompliant": false,
+      "mfaSatisfied": true,
+      "signInRisk": "none"
+    },
+    {
+      "user": "dave@contoso.com",
+      "userGroups": ["Standard-Users"],
+      "application": "Office365",
+      "platform": "iOS",
+      "location": "Blocked-Countries",
+      "clientAppType": "browser",
+      "deviceCompliant": true,
+      "mfaSatisfied": true,
+      "signInRisk": "none"
+    },
+    {
+      "user": "eve@contoso.com",
+      "userGroups": ["Standard-Users"],
+      "application": "Exchange",
+      "platform": "Windows",
+      "location": "Trusted-Network",
+      "clientAppType": "exchangeActiveSync",
+      "deviceCompliant": true,
+      "mfaSatisfied": true,
+      "signInRisk": "none"
+    }
+  ]
+}

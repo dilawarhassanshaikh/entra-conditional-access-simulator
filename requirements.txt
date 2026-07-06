@@ -1,0 +1,3 @@
+# Core simulator has zero external dependencies (stdlib only).
+# pytest is only required to run the test suite.
+pytest>=7.0

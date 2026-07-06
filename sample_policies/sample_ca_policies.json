@@ -1,0 +1,76 @@
+{
+  "policies": [
+    {
+      "id": "CA001",
+      "displayName": "Require MFA for all users",
+      "state": "enabled",
+      "conditions": {
+        "includeUsers": ["All"],
+        "includeApplications": ["All"],
+        "includePlatforms": ["All"],
+        "includeLocations": ["All"]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "controls": ["mfa"]
+      }
+    },
+    {
+      "id": "CA002",
+      "displayName": "Block legacy authentication",
+      "state": "enabled",
+      "conditions": {
+        "includeUsers": ["All"],
+        "includeApplications": ["All"],
+        "includePlatforms": ["All"],
+        "includeLocations": ["All"],
+        "clientAppTypes": ["exchangeActiveSync", "other"]
+      },
+      "block": true
+    },
+    {
+      "id": "CA003",
+      "displayName": "Require compliant device for admins",
+      "state": "enabled",
+      "conditions": {
+        "includeUsers": [],
+        "includeGroups": ["Global-Admins", "Security-Admins"],
+        "includeApplications": ["All"],
+        "includePlatforms": ["All"],
+        "includeLocations": ["All"]
+      },
+      "grantControls": {
+        "operator": "AND",
+        "controls": ["mfa", "compliantDevice"]
+      }
+    },
+    {
+      "id": "CA004",
+      "displayName": "Block access from untrusted countries",
+      "state": "enabled",
+      "conditions": {
+        "includeUsers": ["All"],
+        "includeApplications": ["All"],
+        "includePlatforms": ["All"],
+        "includeLocations": ["Blocked-Countries"]
+      },
+      "block": true
+    },
+    {
+      "id": "CA005",
+      "displayName": "Require MFA for high sign-in risk (report-only)",
+      "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "includeUsers": ["All"],
+        "includeApplications": ["All"],
+        "includePlatforms": ["All"],
+        "includeLocations": ["All"],
+        "signInRiskLevels": ["high"]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "controls": ["mfa"]
+      }
+    }
+  ]
+}
