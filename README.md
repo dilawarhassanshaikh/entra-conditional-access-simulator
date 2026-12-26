@@ -72,9 +72,10 @@ client app type, device state, MFA state, and risk levels.
 
 ## Evaluation model
 
-1. Policies not in `enabled` state (e.g. report-only) are skipped —
-   matching real CA behavior, where report-only policies never block
-   or gate access.
+1. The simulator skips policies outside the `enabled` state. Entra evaluates
+   [report-only policies](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only)
+   without enforcing their grant controls. Check the sign-in logs for those
+   results before enabling a policy.
 2. A policy is "in scope" only if **every** assignment condition
    matches (users/groups, apps, platforms, locations, client app
    types, risk levels).
